@@ -322,7 +322,7 @@ VIEWER_HTML = """<!doctype html>
   #connectBtn:active{transform:scale(.97);}
   #connectBtn[disabled]{opacity:.6;cursor:default;}
   /* Заставка-маскот «wait-dude»: темна плитка, квадратні очі, бірюзова усмішка.
-     Пропорції з еталону користувача, масштабовані ×2 для видимості на весь екран. */
+     Пропорції масштабовані ×2 для видимості на весь екран. */
   .wait-mascot {
     opacity: 0;
     transform: translateY(8px) scale(.96);

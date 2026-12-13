@@ -1,6 +1,8 @@
 # AED Screen
 
-Extend a macOS desktop onto an iPhone in Safari over local Wi-Fi using WebRTC—no third-party virtual-display apps required. A native Objective-C helper creates a temporary extended display via `CGVirtualDisplay`, a Python `aiortc` server captures and streams it as H.264/VP8, and a Swift menu bar app (`AEDScreenBar`) manages the backend and displays the pairing QR code.
+Use Safari on an iPhone as a second display for your Mac. Open the menu bar panel, scan the QR code and move a window onto the new desktop.
+
+> **Use a trusted private network.** The server listens on all interfaces at `0.0.0.0:8080` by default. The HTTP controls have no authentication or TLS. Anyone who can reach the server can view the stream and switch its source to the main Mac screen. The QR code is a link, not an access check. Keep the port off the public internet and quit the app when finished.
 
 | Mac web control panel (`/`) | Mobile Safari viewer (`/view`, idle state) |
 | --- | --- |
@@ -16,24 +18,26 @@ Extend a macOS desktop onto an iPhone in Safari over local Wi-Fi using WebRTC—
 
 ## Quick start (local macOS)
 
-Requires macOS with Xcode Command Line Tools (`clang`, `swiftc`) and Python 3.10+. Grant **Screen Recording** permission to your terminal app in *System Settings → Privacy & Security → Screen Recording*, and connect Mac and iPhone to the same Wi-Fi network.
+Use an Apple silicon Mac running macOS 13 or later with Xcode Command Line Tools (`clang`, `swiftc`) and Python 3.10+. Grant **Screen Recording** permission to your terminal app in *System Settings → Privacy & Security → Screen Recording*, and connect both devices to the same private Wi-Fi network. The launcher expects this checkout at `~/aed-screen`.
 
 ```bash
+cd ~/aed-screen
 ./start.sh
 ```
 
 `start.sh` compiles `virtualdisplay/aed_vd`, creates `.venv` and installs `requirements.txt`, builds `menubar/AEDScreenBar.app`, and opens it in the macOS menu bar. Scan the QR code on iPhone to open `/view`.
 
-### Environment overrides
+### Run the backend directly
+
+After the first build, quit the menu bar app before trying one of these commands from the repository root. The menu bar launcher uses port 8080 and does not forward shell overrides through `open`.
 
 ```bash
-WIDTH=1920 HEIGHT=1080 REFRESH=60 ./start.sh   # virtual display dimensions
-FPS=30 SCALE=1.0 PORT=8080 python server.py    # stream rate, downscale factor, HTTP port
-CREATE_DISPLAY=0 python server.py              # stream an existing display instead of creating one
-DISPLAY_NAME="LG" python server.py             # pick an existing display by name substring
+WIDTH=1920 HEIGHT=1080 REFRESH=60 .venv/bin/python server.py
+FPS=30 SCALE=1.0 PORT=8080 .venv/bin/python server.py
+CREATE_DISPLAY=0 DISPLAY_NAME="LG" .venv/bin/python server.py
 ```
 
-This version is view-only streaming; touch input from iPhone is not included.
+The last command selects an existing screen. Check the source before sharing. The Ukrainian interface streams video only. Audio and touch input are unavailable. The screenshots use simulated state with display dimensions inside a collapsed panel. They do not verify a live Safari connection or the native popover. The virtual display helper relies on a private macOS API.
 
 ## Offline syntax & endpoint verification (no hardware or network)
 
@@ -72,11 +76,11 @@ server.py AST ok, routes: 8
 - `menubar/AppDelegate.swift`, `menubar/Info.plist`, `menubar/build.sh` — Swift menu bar app (`AEDScreenBar.app`).
 - `menubar/mascot_reference.html` — Waiting mascot HTML/CSS/JS reference.
 - `start.sh`, `run_backend.sh`, `requirements.txt` — Build and launch scripts plus Python dependencies.
-- `CHANGELOG.json`, `LICENSE` — Project changelog and license.
+- `LICENSE` — MIT license.
 - `docs/control-panel.png`, `docs/viewer-idle.png` — Synthetic-fixture UI captures from `server.py`.
 
 ## Credits
 
-[Application code](LICENSE) · MIT. Thanks to aiortc and PyAV contributors, NumPy and Python QR Code (BSD terms), aio-libs (aiohttp, Apache-2.0), MSS and PyObjC (MIT). Check your FFmpeg build separately. Apple supplies the system frameworks, including the private virtual display API. This release follows the main display-streaming version.
+[Application code](LICENSE) · MIT. Thanks to aiortc and PyAV contributors (BSD-3-Clause), NumPy and Python QR Code (BSD terms), aio-libs (aiohttp, Apache-2.0), MSS and PyObjC (MIT). Check your FFmpeg build separately. Apple supplies the system frameworks, including the private virtual display API.
 
 **Project maintainer** · [Edwin Novak](https://github.com/edwin0912-00) · [MIT](LICENSE). Existing contributor and third-party notices remain in effect.

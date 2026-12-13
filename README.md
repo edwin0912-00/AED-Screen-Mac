@@ -78,3 +78,5 @@ server.py AST ok, routes: 8
 ## Credits
 
 [Application code](LICENSE) · MIT. Thanks to aiortc and PyAV contributors, NumPy and Python QR Code (BSD terms), aio-libs (aiohttp, Apache-2.0), MSS and PyObjC (MIT). Check your FFmpeg build separately. Apple supplies the system frameworks, including the private virtual display API. This release follows the main display-streaming version.
+
+**Project maintainer** · [Edwin Novak](https://github.com/edwin0912-00) · [MIT](LICENSE). Existing contributor and third-party notices remain in effect.

@@ -1,0 +1,89 @@
+<!-- ЕТАЛОННА анімація маскота (надав користувач) — вставляти ТОЧНО так у глядача -->
+<div id="waitMascot" class="wait-mascot" aria-hidden="true">
+  <div class="mascot-head">
+    <span class="eye eye-left"></span>
+    <span class="eye eye-right"></span>
+    <span class="mouth"></span>
+  </div>
+  <div class="mascot-body"></div>
+  <div class="mascot-wave">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<style>
+.wait-mascot {
+  width: 96px;
+  height: 128px;
+  position: relative;
+  margin: 18px auto;
+  opacity: 0;
+  transform: translateY(8px) scale(.96);
+  transition: opacity .22s ease, transform .22s cubic-bezier(.16, 1, .3, 1);
+  pointer-events: none;
+}
+.wait-mascot.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+.mascot-head {
+  width: 58px; height: 48px; position: absolute; left: 19px; top: 8px;
+  border-radius: 20px 20px 18px 18px;
+  background: linear-gradient(180deg, #f4f4f5, #d7d7dc);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 12px 24px rgba(0,0,0,.18);
+  animation: mascot-breathe 1.9s ease-in-out infinite;
+}
+.mascot-body {
+  width: 44px; height: 46px; position: absolute; left: 26px; top: 54px;
+  border-radius: 18px 18px 22px 22px;
+  background: linear-gradient(180deg, #cfd2d8, #8d929c);
+  box-shadow: 0 14px 22px rgba(0,0,0,.16);
+  animation: mascot-body-breathe 1.9s ease-in-out infinite;
+}
+.eye {
+  width: 7px; height: 7px; position: absolute; top: 18px; border-radius: 50%;
+  background: #202126; animation: mascot-blink 4.2s infinite;
+}
+.eye-left { left: 17px; }
+.eye-right { right: 17px; }
+.mouth {
+  width: 14px; height: 5px; position: absolute; left: 22px; top: 31px;
+  border-radius: 0 0 12px 12px; border-bottom: 2px solid rgba(32,33,38,.7);
+}
+.mascot-wave {
+  position: absolute; left: 9px; right: 9px; bottom: 6px; height: 22px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.mascot-wave span {
+  width: 4px; height: 8px; border-radius: 99px;
+  background: linear-gradient(180deg, #ff4d5c, #9b1f2c);
+  opacity: .75; animation: mascot-wave 900ms ease-in-out infinite;
+}
+.mascot-wave span:nth-child(1) { animation-delay: 0ms; }
+.mascot-wave span:nth-child(2) { animation-delay: 90ms; }
+.mascot-wave span:nth-child(3) { animation-delay: 180ms; }
+.mascot-wave span:nth-child(4) { animation-delay: 270ms; }
+.mascot-wave span:nth-child(5) { animation-delay: 360ms; }
+.wait-mascot.is-thinking .eye {
+  animation: mascot-look 1.15s ease-in-out infinite, mascot-blink 4.2s infinite;
+}
+@keyframes mascot-breathe { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-3px) scale(1.025);} }
+@keyframes mascot-body-breathe { 0%,100%{transform:translateY(0) scaleX(1);} 50%{transform:translateY(2px) scaleX(.96);} }
+@keyframes mascot-blink { 0%,92%,100%{transform:scaleY(1);} 95%{transform:scaleY(.15);} }
+@keyframes mascot-look { 0%,100%{margin-left:-2px;} 50%{margin-left:2px;} }
+@keyframes mascot-wave { 0%,100%{height:7px;opacity:.45;transform:translateY(2px);} 50%{height:21px;opacity:1;transform:translateY(-2px);} }
+</style>
+
+<script>
+function showWaitingMascot(isThinking) {
+  var el = document.getElementById("waitMascot");
+  if (!el) return;
+  el.classList.add("is-visible");
+  if (isThinking) { el.classList.add("is-thinking"); } else { el.classList.remove("is-thinking"); }
+}
+function hideWaitingMascot() {
+  var el = document.getElementById("waitMascot");
+  if (!el) return;
+  el.classList.remove("is-visible");
+  el.classList.remove("is-thinking");
+}
+// showWaitingMascot(true)  — коли чекаємо/думаємо
+// hideWaitingMascot()      — коли результат готовий
+</script>

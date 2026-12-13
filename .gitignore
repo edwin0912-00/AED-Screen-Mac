@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+virtualdisplay/aed_vd
+menubar/AEDScreenBar.app/
+logs/*.log
+.DS_Store
